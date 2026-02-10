@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BEHIND THE MOON</title>
+
+<style>
+body {
+  background: black;
+  color: #bdbdbd;
+  font-family: monospace;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+#box {
+  max-width: 600px;
+  margin: auto;
+}
+
+button {
+  background: black;
+  color: #bdbdbd;
+  border: 1px solid #444;
+  padding: 10px;
+  width: 100%;
+  margin-top: 10px;
+  font-family: monospace;
+}
+
+button:hover {
+  background: #111;
+}
+
+/* fade masuk */
+.fade {
+  animation: fade 2s;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* flicker tidak nyaman tapi aman */
+@keyframes flicker {
+  0% { opacity: 1; }
+  45% { opacity: 0.95; }
+  50% { opacity: 0.6; }
+  55% { opacity: 0.95; }
+  100% { opacity: 1; }
+}
+
+.flicker {
+  animation: flicker 6s infinite;
+}
+</style>
+</head>
+
+<body>
+<div id="box">
+<p id="text" class="fade flicker">
+The moon is too close tonight.  
+
+Not watching.  
+
+Waiting.
+</p>
+
+<button onclick="look()">Look at the moon</button>
+<button onclick="turn()">Turn around</button>
+</div>
+
+<script>
+function clearButtons() {
+  document.querySelectorAll("button").forEach(b => b.remove());
+}
+
+function look() {
+  clearButtons();
+  document.getElementById("text").innerText =
+  "The moon looks unfinished.\n\nLike it was abandoned mid-thought.\n\nYou feel responsible for something you can’t remember doing.";
+  document.getElementById("box").innerHTML +=
+  '<button onclick="remember()">Try to remember</button>';
+}
+
+function turn() {
+  clearButtons();
+  document.getElementById("text").innerText =
+  "Nothing is behind you.\n\nThat should be comforting.\n\nIt isn’t.";
+  document.getElementById("box").innerHTML +=
+  '<button onclick="walk()">Keep walking</button>';
+}
+
+function remember() {
+  clearButtons();
+  document.getElementById("text").innerText =
+  "Memories surface incorrectly.\n\nPeople saying it was your choice.\n\nYou don’t remember choosing.\n\nBut the world insists.";
+  document.getElementById("box").innerHTML +=
+  '<button onclick="ending1()">Accept responsibility</button>';
+}
+
+function walk() {
+  clearButtons();
+  document.getElementById("text").innerText =
+  "Each step feels delayed.\n\nAs if reality waits to see what you’ll do.\n\nSomething learns your timing.";
+  document.getElementById("box").innerHTML +=
+  '<button onclick="ending2()">Stop moving</button>';
+}
+
+function ending1() {
+  clearButtons();
+  document.getElementById("text").innerText =
+  "You accept responsibility.\n\nThe weight lifts.\n\nBecause it was never meant for you to carry.\n\nENDING: THE WORLD NEEDED SOMEONE TO BLAME";
+}
+
+function ending2() {
+  clearButtons();
+  document.getElementById("text").innerText =
+  "You stop.\n\nThe delay disappears.\n\nMovement continues without you.\n\nENDING: IT LEARNED HOW TO PRETEND";
+}
+</script>
+
+</body>
+</html>
